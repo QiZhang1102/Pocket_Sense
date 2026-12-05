@@ -29,7 +29,7 @@ import {
   rgbToLab,
   type RGB,
 } from "./lib/color";
-import { generatePalette, type Rect, type Sample } from "./lib/sampling";
+import { generatePalette, sampleRegion, type Rect, type Sample } from "./lib/sampling";
 import {
   comparisonMetrics,
   DEMO_PROFILE,
@@ -38,6 +38,7 @@ import {
   validateProfile,
   type ReferenceProfile,
 } from "./lib/ph";
+import { correctPair } from "./lib/pairedColor";
 import { toCsv } from "./lib/export";
 
 import { FeatureDiscovery } from "./components/FeatureDiscovery";
@@ -376,10 +377,12 @@ function About() {
 function ColorResults({
   image,
   sample,
+  rect,
   notify,
 }: {
   image: LoadedImage | null;
   sample: Sample | null;
+  rect: Rect | null;
   notify: (text: string) => void;
 }) {
   const [stat, setStat] = useState<"median" | "mean">("median");
@@ -389,7 +392,20 @@ function ColorResults({
     () => (image && generated ? generatePalette(image.data, count) : []),
     [image, count, generated],
   );
-  const rgb = sample?.[stat];
+  const raw = sample?.[stat];
+  const paired = useMemo(() =>
+    image?.pair && rect && raw ? correctPair(image.pair, rect, raw) : null,
+    [image, rect, raw]);
+  const baseSample = useMemo(() => {
+    const offset = image?.pair?.offset, base = image?.referenceData;
+    if (!offset || !base || !rect) return null;
+    const x = rect.x + offset.x, y = rect.y + offset.y;
+    if (x < 0 || y < 0 || x + rect.width > base.width || y + rect.height > base.height) return null;
+    return sampleRegion(base, { ...rect, x, y });
+  }, [image, rect]);
+  const baseRgb = baseSample?.[stat];
+  const baseLab = baseRgb && rgbToLab(baseRgb);
+  const rgb = paired?.rgb ?? raw;
   const lab = rgb ? rgbToLab(rgb) : null;
   const hsv = rgb ? rgbToHsv(rgb) : null;
   const hsl = rgb ? rgbToHsl(rgb) : null;
@@ -425,7 +441,7 @@ function ColorResults({
               />
               <div>
                 <span className="eyebrow">
-                  {sample?.pixelCount === 1
+                  {paired ? (paired.rgb ? "REFERENCE-LIGHT ESTIMATE" : "UNCORRECTED LIGHT-ON COLOR") : sample?.pixelCount === 1
                     ? "PIXEL COLOR"
                     : `${stat.toUpperCase()} REGION COLOR`}
                 </span>
@@ -438,6 +454,14 @@ function ColorResults({
                 </button>
               </div>
             </div>
+            {paired && raw && <p className="muted" role="status">
+              {paired.message} Light-on reading <strong data-testid="pair-raw">{rgbToHex(raw)}</strong>.
+            </p>}
+            {baseRgb && baseLab && paired && <p className="fine-print">
+              Reference <strong data-testid="pair-reference">{rgbToHex(baseRgb)}</strong>
+              {" · "}Difference from reference (Lab): ΔL* {num(lab.l - baseLab.l)},
+              {" "}Δa* {num(lab.a - baseLab.a)}, Δb* {num(lab.b - baseLab.b)}.
+            </p>}
             <div className="segmented">
               <button
                 className={stat === "median" ? "active" : ""}
@@ -480,13 +504,13 @@ function ColorResults({
             </dl>
             <div className="stat-pair">
               <div>
-                <small>Mean RGB</small>
+                <small>{paired ? "Light-on mean RGB" : "Mean RGB"}</small>
                 <strong data-testid="region-mean">
                   {formatRgb(sample!.mean)}
                 </strong>
               </div>
               <div>
-                <small>Median RGB</small>
+                <small>{paired ? "Light-on median RGB" : "Median RGB"}</small>
                 <strong data-testid="region-median">
                   {formatRgb(sample!.median)}
                 </strong>
@@ -1337,7 +1361,7 @@ function Workspace({
           ) : null}
         </div>
         {kind === "color" ? (
-          <ColorResults image={image} sample={sample} notify={notify} />
+          <ColorResults image={image} sample={sample} rect={rect} notify={notify} />
         ) : (
           <PhResults
             sample={sample}

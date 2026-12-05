@@ -541,3 +541,10 @@
     transition: none !important;
   }
 }
+
+.pair-input { margin-block: 1rem; }
+.pair-options { display: grid; justify-items: start; gap: .7rem; }
+.pair-options p { margin: .3rem 0; }
+.pair-options label { display: grid; gap: .3rem; max-width: 100%; font-weight: 600; }
+.pair-options input, .pair-options video { max-width: 100%; }
+.pair-options video { max-height: 18rem; }

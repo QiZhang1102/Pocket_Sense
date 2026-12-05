@@ -1,0 +1,193 @@
+condition,scene_or_camera,direction_or_exposure,reference_hex,raw_hex,corrected_hex,raw_dL,raw_da,raw_db,raw_DE76,corrected_dL,corrected_da,corrected_db,corrected_DE76,status
+real,elm_1floor_study1,0,#453E35,#453E36,#463F36,0.027,0.182,-0.618,0.645,0.442,-0.007,-0.018,0.442,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,0,#453E35,#6C553F,#53473A,11.28,4.929,9.821,15.747,4.357,1.505,3.069,5.538,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,1,#453E35,#3E3A31,#403D32,-2.091,-1.354,-0.41,2.525,-0.905,-2.192,0.623,2.452,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,1,#453E35,#66523D,#494136,9.718,3.773,8.835,13.665,1.374,0.079,1.334,1.917,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,2,#453E35,#787879,,23.818,-1.06,-7.183,24.9,,,,,The surrounding colors do not span enough hues for this estimate.
+simulated,elm_1floor_study1,2,#453E35,#9D7D5B,#564E41,28.007,6.367,16.595,33.171,6.94,-0.363,2.275,7.312,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,3,#453E35,#3B3734,#3D362E,-3.27,-0.156,-4.131,5.271,-3.549,0.247,-0.475,3.589,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,3,#453E35,#63503E,,8.833,3.775,6.969,11.868,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,4,#453E35,#3F3B36,#433D36,-1.532,-0.58,-2.918,3.346,-0.493,-0.078,-1.382,1.47,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,4,#453E35,#66523E,,9.739,3.908,8.249,13.348,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,5,#453E35,#5A5750,,10.416,-1.454,-2.139,10.732,,,,,The surrounding colors do not span enough hues for this estimate.
+simulated,elm_1floor_study1,5,#453E35,#7F6448,#605240,17.727,5.568,13.376,22.895,9.133,1.479,6.087,11.075,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,6,#453E35,#45413A,,1.071,-0.992,-1.753,2.281,,,,,The surrounding colors do not span enough hues for this estimate.
+simulated,elm_1floor_study1,6,#453E35,#6C5640,#54493A,11.582,4.451,9.617,15.698,5.063,0.704,4.06,6.528,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,7,#453E35,#3F3A34,#443E36,-1.906,-0.323,-2.123,2.871,-0.077,-0.272,-0.779,0.829,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,7,#453E35,#67523E,#584A3B,9.85,4.361,8.418,13.671,5.812,2.057,4.525,7.648,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,8,#453E35,#413D34,#454036,-0.752,-1.363,-0.462,1.624,0.65,-1.104,0.26,1.308,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,8,#453E35,#68533E,#55493A,10.246,4.203,8.969,14.251,5.169,1.16,4.223,6.775,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,10,#453E35,#463F35,#484239,0.416,-0.187,0.598,0.752,1.657,-0.479,-0.23,1.74,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,10,#453E35,#6C553F,,11.28,4.929,9.821,15.747,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,11,#453E35,#3F3C33,#434035,-1.298,-1.816,-0.601,2.312,0.424,-2.196,0.565,2.306,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,11,#453E35,#67533E,,10.135,3.749,8.801,13.937,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,12,#453E35,#3E3B36,#433F37,-1.633,-1.027,-3.075,3.63,0.161,-1.179,-1.111,1.628,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,12,#453E35,#66523F,,9.76,4.044,7.663,13.051,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,13,#453E35,#53504B,#554F44,7.516,-1.057,-3.255,8.258,7.217,-0.9,0.76,7.312,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,13,#453E35,#785F46,#5B4E3E,15.543,5.182,11.527,20.033,7.384,1.389,4.851,8.944,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,14,#453E35,#4F4B48,#504740,5.531,-0.225,-4.26,6.985,4.194,1.189,-1.042,4.482,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,14,#453E35,#755C45,#584A3D,14.361,5.514,10.489,18.619,5.859,2.369,3.327,7.142,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,15,#453E35,#57544E,,9.182,-1.258,-2.697,9.652,,,,,The surrounding colors do not span enough hues for this estimate.
+simulated,elm_1floor_study1,15,#453E35,#7D6247,#5D503F,16.94,5.744,12.886,22.045,8.208,1.208,5.391,9.894,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,16,#453E35,#443F39,#4A433B,0.318,-0.346,-2.186,2.236,2.224,0.148,-0.698,2.335,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,16,#453E35,#6A543F,,10.774,4.632,9.104,14.846,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,17,#453E35,#413A32,#443D34,-1.751,0.213,-0.549,1.848,-0.443,0.007,0.018,0.443,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,17,#453E35,#68523E,,9.962,4.815,8.588,14.007,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,18,#453E35,#3A362D,#403C30,-3.893,-1.341,-0.336,4.132,-1.275,-1.91,1.421,2.7,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,18,#453E35,#624F3C,,8.391,3.658,7.591,11.892,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,19,#453E35,#433E38,#484239,-0.125,-0.341,-2.174,2.204,1.657,-0.479,-0.23,1.74,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,19,#453E35,#6A543F,#55483A,10.774,4.632,9.104,14.846,4.871,1.787,3.812,6.438,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,20,#453E35,#656158,,14.607,-1.425,-0.938,14.706,,,,,The frames could not be aligned. Use the same framing for both photos.
+simulated,elm_1floor_study1,20,#453E35,#8B6C4B,#635541,21.267,6.523,16.518,27.707,10.346,1.14,7.174,12.642,Estimated appearance under the reference lighting.
+real,elm_1floor_study1,21,#453E35,#67645D,,15.8,-1.46,-2.249,16.026,,,,,The frames could not be aligned. Use the same framing for both photos.
+simulated,elm_1floor_study1,21,#453E35,#8C6E4E,,21.967,6.139,15.726,27.704,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,22,#453E35,#313131,,-6.315,-1.262,-6.636,9.247,,,,,The frames could not be aligned. Use the same framing for both photos.
+simulated,elm_1floor_study1,22,#453E35,#5B4D3E,,7.089,2.01,4.446,8.606,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,23,#453E35,#3F3B32,#464137,-1.644,-1.357,-0.427,2.174,1.091,-1.108,0.242,1.574,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study1,23,#453E35,#66523E,,9.739,3.908,8.249,13.348,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study1,24,#453E35,#4F4C47,,5.807,-1.053,-3.224,6.725,,,,,The surrounding colors do not span enough hues for this estimate.
+simulated,elm_1floor_study1,24,#453E35,#755D45,,14.639,4.914,10.86,18.878,,,,,The surrounding colors do not span enough hues for this estimate.
+real,elm_1floor_study2,0,#413C33,#443F34,#423C31,1.279,-0.378,1.181,1.781,0.052,0.098,1.403,1.408,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,0,#413C33,#69533C,#524637,11.413,5.302,10.591,16.448,4.974,2.105,4.589,7.087,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,1,#413C33,#3E382E,#423B31,-1.712,0.303,0.864,1.941,-0.263,0.747,0.965,1.248,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,1,#413C33,#634F3A,#4A4135,9.557,4.749,9.226,14.107,2.55,1.271,2.396,3.723,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,2,#413C33,#7A7A79,#635B50,25.648,-0.558,-5.804,26.302,13.548,0.81,1.161,13.621,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,2,#413C33,#9F7E5A,#5A5141,29.558,7.44,18.084,35.441,9.337,0.465,4.429,10.344,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,3,#413C33,#3B3833,#40382F,-1.885,-0.118,-2.759,3.343,-1.471,1.418,0.568,2.121,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,3,#413C33,#614F3C,#4C4236,9.376,4.105,7.709,12.814,3.094,1.72,2.537,4.355,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,4,#413C33,#3C3832,#403B32,-1.812,0.134,-1.972,2.681,-0.446,0.005,0.018,0.446,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,4,#413C33,#624F3C,#4E4437,9.487,4.561,7.877,13.147,3.941,1.531,3.099,5.242,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,5,#413C33,#55524F,#564F47,9.517,0.244,-4.158,10.388,8.489,0.981,-0.581,8.565,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,5,#413C33,#796046,#605240,17.025,5.934,12.347,21.852,10.228,2.382,6.373,12.284,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,6,#413C33,#433E38,#443D35,0.97,0.562,-1.888,2.196,0.679,1.093,-0.315,1.325,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,6,#413C33,#68533D,#4C4336,11.321,4.975,9.839,15.803,3.4,1.083,2.96,4.636,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,7,#413C33,#3E3933,#433B32,-1.259,0.585,-1.824,2.292,-0.13,1.388,0.507,1.484,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,7,#413C33,#63503C,#524638,9.886,4.401,8.434,13.72,4.997,2.262,3.984,6.78,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,8,#413C33,#413B33,#413930,-0.315,0.649,-0.444,0.847,-1.023,1.408,0.547,1.824,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,8,#413C33,#66513C,#524638,10.507,5.156,9.325,14.964,4.997,2.262,3.984,6.78,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,10,#413C33,#453E35,#433B33,1.095,0.903,0.286,1.448,-0.104,1.568,-0.115,1.576,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,10,#413C33,#6A533C,#524637,11.526,5.759,10.761,16.787,4.974,2.105,4.589,7.087,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,11,#413C33,#3D3A31,#423C30,-1.098,-0.91,-0.281,1.454,0.027,-0.077,2.025,2.026,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,11,#413C33,#63513B,#4F4637,10.154,3.651,9.408,14.316,4.655,0.725,4.101,6.246,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,12,#413C33,#3C3934,#453F38,-1.435,-0.12,-2.769,3.121,1.487,0.813,-1.125,2.034,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,12,#413C33,#62503C,#4F4538,9.775,3.945,8.266,13.396,4.375,1.52,3.075,5.559,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,13,#413C33,#4E4B47,#4C473E,6.502,0.053,-3.528,7.397,4.831,-0.043,-0.179,4.834,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,13,#413C33,#725B43,#5D4F3E,14.806,5.42,11.05,19.254,8.986,2.577,5.866,11.036,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,14,#413C33,#4A4945,#49453B,5.451,-0.793,-3.812,6.698,3.836,-0.666,0.305,3.906,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,14,#413C33,#6E5A42,#594E3C,14.069,4.096,10.591,18.08,8.225,1.08,6.004,10.24,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,15,#413C33,#54514C,#5C574C,9.036,-0.155,-2.976,9.514,11.593,-0.452,0.773,11.627,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,15,#413C33,#785F45,#5D4F3E,16.619,5.961,12.383,21.565,8.986,2.577,5.866,11.036,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,16,#413C33,#403C36,#443E36,-0.02,0.121,-2.022,2.026,1.018,0.631,-0.493,1.295,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,16,#413C33,#65523C,#4F4637,10.682,4.086,9.539,14.893,4.655,0.725,4.101,6.246,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,17,#413C33,#3B372F,#403C33,-2.319,-0.252,-0.699,2.435,-0.102,-0.457,-0.159,0.495,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,17,#413C33,#614F3B,#484135,9.355,3.967,8.299,13.12,2.34,0.351,2.072,3.145,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,18,#413C33,#36322C,#3F382F,-4.539,0.156,-1.89,4.919,-1.579,0.951,0.401,1.886,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,18,#413C33,#5D4C3A,#463E34,8.02,3.852,7.044,11.348,1.174,1.183,1.067,1.979,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,19,#413C33,#403C35,#423B32,-0.048,-0.075,-1.401,1.404,-0.237,0.926,0.342,1.015,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,19,#413C33,#65513C,#4B4235,10.395,4.7,9.156,14.628,2.963,1.093,2.984,4.345,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,20,#413C33,#605C54,#5D574B,13.662,-0.329,-1.176,13.717,11.663,-0.203,1.505,11.761,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,20,#413C33,#846848,#665741,20.461,6.333,15.915,26.684,12.337,2.176,8.725,15.266,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,21,#413C33,#635F5B,,15.014,0.432,-3.498,15.422,,,,,The frames could not be aligned. Use the same framing for both photos.
+simulated,elm_1floor_study2,21,#413C33,#87694B,#6A5843,21.115,7.417,15.09,26.992,13.09,3.645,8.596,16.079,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,22,#413C33,#2E2E2E,#3E3B33,-6.61,-0.359,-6.35,9.173,-0.623,-0.72,-0.922,1.325,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,22,#413C33,#574A3A,#4C4337,6.777,2.351,5.245,8.886,3.424,1.25,2.35,4.337,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,23,#413C33,#3C3830,#433A30,-1.868,-0.255,-0.716,2.016,-0.493,1.689,1.319,2.199,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,23,#413C33,#624F3B,#504437,9.466,4.424,8.467,13.449,4.155,2.45,3.429,5.919,Estimated appearance under the reference lighting.
+real,elm_1floor_study2,24,#413C33,#4F4B46,#4C453C,6.569,0.278,-2.78,7.139,4.164,0.855,0.165,4.254,Estimated appearance under the reference lighting.
+simulated,elm_1floor_study2,24,#413C33,#735B42,#594B3B,14.897,5.743,11.79,19.848,7.311,2.791,5.382,9.498,Estimated appearance under the reference lighting.
+chart,CanonEOS1DsMarkII,1,#040A09,#060908,#060A0B,-0.099,0.785,0.276,0.838,0.157,0.805,-0.582,1.006,Estimated appearance under the reference lighting.
+chart,CanonEOS1DsMarkII,2,#0D1416,#0F1312,#0F1418,-0.296,0.381,2.234,2.286,0.217,1.157,-1.157,1.65,Estimated appearance under the reference lighting.
+chart,CanonEOS1DsMarkII,3,#202830,#232626,#232931,-0.822,-0.188,5.904,5.964,0.644,0.774,0.294,1.049,Estimated appearance under the reference lighting.
+chart,CanonEOS1DsMarkII,4,#414D5A,#474B4B,#47515C,-0.658,-0.24,8.651,8.679,1.787,0.165,1.47,2.32,Estimated appearance under the reference lighting.
+chart,CanonEOS20D,1,#030504,#040504,#040605,0.058,0.262,0.092,0.283,0.274,-0.0,0.0,0.274,Estimated appearance under the reference lighting.
+chart,CanonEOS20D,2,#080B0A,#080A08,#080C0B,-0.241,0.133,0.463,0.539,0.233,-0.293,-0.077,0.382,Estimated appearance under the reference lighting.
+chart,CanonEOS20D,3,#121616,#131512,#141718,-0.378,0.186,2.108,2.15,0.606,0.605,-0.582,1.036,Estimated appearance under the reference lighting.
+chart,CanonEOS20D,4,#24292E,#262724,#262B2F,-0.859,-0.313,5.832,5.903,0.906,-0.278,0.669,1.16,Estimated appearance under the reference lighting.
+chart,CanonEOS5D,1,#030605,#030504,#030606,-0.216,0.262,0.092,0.351,0.02,0.139,-0.378,0.404,Estimated appearance under the reference lighting.
+chart,CanonEOS5D,2,#090B0B,#090A09,#0A0C0D,-0.241,0.129,0.473,0.546,0.316,0.137,-0.442,0.56,Estimated appearance under the reference lighting.
+chart,CanonEOS5D,3,#12161A,#131414,#14171C,-0.792,0.228,3.257,3.36,0.617,0.684,-0.588,1.093,Estimated appearance under the reference lighting.
+chart,CanonEOS5D,4,#252A36,#272728,#292D36,-1.39,-0.949,7.795,7.975,1.366,-0.529,2.105,2.564,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebel,1,#000302,#010201,,-0.158,0.523,0.184,0.576,,,,,The selection contains a clipped color channel.
+chart,CanonEOSDigitalRebel,2,#020706,#040505,#040608,-0.295,1.185,-0.01,1.221,-0.04,1.202,-0.859,1.478,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebel,3,#0A0E0F,#0B0B0B,#0D0D12,-0.708,0.992,0.892,1.511,0.036,1.919,-1.631,2.519,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebel,4,#171B22,#181817,#1B1D22,-1.441,-0.471,6.139,6.323,1.104,0.231,1.701,2.041,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebelXSi,1,#060707,#060606,#060708,-0.216,0.262,0.092,0.351,0.02,0.139,-0.378,0.404,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebelXSi,2,#0C0D11,#0C0C0C,#0D0F12,-0.351,-0.424,2.077,2.148,0.582,-0.49,0.262,0.804,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebelXSi,3,#171A21,#181818,#1A1C21,-0.997,-0.644,5.308,5.439,1.013,-0.193,1.556,1.867,Estimated appearance under the reference lighting.
+chart,CanonEOSDigitalRebelXSi,4,#2C2F3D,#2E2D30,#30333E,-0.986,-1.316,7.506,7.684,1.71,-0.91,1.949,2.748,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG1,1,#070609,#060509,#07060C,-0.254,0.139,-0.378,0.477,0.062,0.433,-1.178,1.257,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG1,2,#0D0C0E,#0C0B0D,#0F0D0F,-0.304,-0.033,0.04,0.308,0.395,0.365,0.076,0.543,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG1,3,#17161B,#151418,#191718,-0.988,-0.401,0.823,1.347,0.454,-0.577,2.984,3.073,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG1,4,#2D2831,#292624,#2F2B2C,-1.567,-3.523,6.831,7.844,1.006,-2.414,5.015,5.656,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG10,1,#060606,#060606,#070708,0,0,0,0,0.294,0.139,-0.378,0.499,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG10,2,#0D0D0D,#0C0C0C,#0E0E0F,-0.315,0.0,-0.0,0.315,0.356,0.177,-0.481,0.624,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG10,3,#191A1C,#181818,#1A1A1F,-0.985,-0.057,1.557,1.843,0.227,1.299,-1.9,2.312,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG10,4,#27282C,#252526,#28292F,-1.444,-0.317,2.109,2.575,0.551,0.527,-1.282,1.492,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG9,1,#080909,#080808,#09090B,-0.216,0.262,0.092,0.351,0.098,0.543,-0.674,0.872,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG9,2,#121213,#0F1010,#121214,-0.848,-0.368,0.523,1.062,0.075,0.415,-0.535,0.681,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG9,3,#1F2123,#1F201F,#222225,-0.499,-0.319,2.183,2.262,0.727,1.162,-0.341,1.413,Estimated appearance under the reference lighting.
+chart,CanonPowerShotG9,4,#2A2E32,#2B2E2D,#303235,-0.084,-0.846,3.35,3.456,2.0,0.582,0.962,2.295,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS50,1,#0B0B0B,#0A0B0A,#0B0C0C,-0.08,-0.411,0.294,0.511,0.235,-0.284,-0.1,0.382,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS50,2,#151918,#161816,#181A19,-0.347,0.7,0.992,1.262,0.706,0.948,0.311,1.222,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS50,3,#2B2F33,#2A2D2D,#2E3235,-0.965,-0.474,2.378,2.609,1.369,-0.126,0.341,1.416,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS50,4,#494F58,#4C4E4D,#52555F,-0.413,-0.778,6.403,6.463,2.831,1.355,-0.099,3.14,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS60,1,#0C0D0C,#0B0C0C,#0C0D0E,-0.288,0.175,-0.429,0.545,0.047,0.328,-0.891,0.951,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS60,2,#18191A,#151717,#1A1A1B,-1.154,-0.706,0.543,1.458,0.612,0.474,0.172,0.793,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS60,3,#2E3035,#2A2B2D,#313039,-2.346,-0.331,2.029,3.119,0.442,2.289,-2.054,3.107,Estimated appearance under the reference lighting.
+chart,CanonPowerShotS60,4,#48515E,#4D4D4F,#4D5765,-1.319,0.778,7.589,7.742,2.489,-0.123,-0.596,2.563,Estimated appearance under the reference lighting.
+chart,CasioEX-Z55,1,#05060C,#070709,#06080D,0.251,-0.31,1.649,1.696,0.473,-0.38,0.231,0.649,Estimated appearance under the reference lighting.
+chart,CasioEX-Z55,2,#131117,#191415,#161318,1.445,0.441,3.618,3.921,0.913,0.365,0.608,1.156,Estimated appearance under the reference lighting.
+chart,CasioEX-Z55,3,#242A34,#393131,#2A3036,4.276,3.385,8.649,10.225,2.638,-1.191,2.639,3.917,Estimated appearance under the reference lighting.
+chart,CasioEX-Z55,4,#3D435A,#504849,#424A5D,2.638,-0.103,15.095,15.325,2.695,-1.956,2.237,4.012,Estimated appearance under the reference lighting.
+chart,FujifilmFinePixS5Pro,1,#08090D,#09090C,#08080D,0.036,0.102,0.526,0.537,-0.196,0.401,-0.286,0.53,Estimated appearance under the reference lighting.
+chart,FujifilmFinePixS5Pro,2,#0E0F14,#101015,#0E0F17,0.446,0.378,-0.006,0.584,0.103,0.721,-1.961,2.092,Estimated appearance under the reference lighting.
+chart,FujifilmFinePixS5Pro,3,#171A23,#1C1D22,#1A1C26,1.518,-0.399,3.085,3.461,1.145,0.696,-0.452,1.414,Estimated appearance under the reference lighting.
+chart,FujifilmFinePixS5Pro,4,#272B3A,#303137,#2E2F3C,2.686,-1.427,6.209,6.914,2.045,0.489,1.8,2.768,Estimated appearance under the reference lighting.
+chart,LeicaM8,1,#010608,#010503,,-0.295,-0.295,1.606,1.659,,,,,The selection contains a clipped color channel.
+chart,LeicaM8,2,#040E12,#060E0E,#060F14,0.009,-0.236,2.251,2.263,0.427,0.448,-0.632,0.885,Estimated appearance under the reference lighting.
+chart,LeicaM8,3,#0C1A24,#101A1C,#111C24,-0.1,-1.483,5.883,6.068,1.099,0.174,1.716,2.045,Estimated appearance under the reference lighting.
+chart,LeicaM8,4,#183144,#1F3137,#203543,-0.186,-2.531,8.648,9.013,1.792,-0.873,3.482,4.012,Estimated appearance under the reference lighting.
+chart,NikonD200,1,#020204,#020202,,-0.04,-0.278,0.757,0.807,,,,,The selection contains a clipped color channel.
+chart,NikonD200,2,#060608,#060606,#060709,-0.04,-0.278,0.757,0.807,0.216,-0.262,-0.092,0.351,Estimated appearance under the reference lighting.
+chart,NikonD200,3,#0D0E12,#0D0D0F,#0D0F18,-0.32,-0.099,1.24,1.284,0.45,0.905,-3.483,3.627,Estimated appearance under the reference lighting.
+chart,NikonD200,4,#181C28,#1A1B1E,#1B1E2A,-0.617,-1.512,6.502,6.704,1.082,0.341,0.22,1.155,Estimated appearance under the reference lighting.
+chart,NikonD3,1,#030406,#030303,#030405,-0.255,-0.017,0.849,0.887,-0.02,-0.139,0.378,0.404,Estimated appearance under the reference lighting.
+chart,NikonD3,2,#0A0B0F,#0A0A0B,#0A0C10,-0.294,-0.245,1.49,1.538,0.24,-0.25,-0.193,0.397,Estimated appearance under the reference lighting.
+chart,NikonD3,3,#121721,#141517,#131922,-0.942,-0.816,6.238,6.361,0.872,-0.767,0.591,1.303,Estimated appearance under the reference lighting.
+chart,NikonD3,4,#222E46,#272B31,#26313F,-1.584,-2.85,12.104,12.535,0.959,-3.155,6.279,7.092,Estimated appearance under the reference lighting.
+chart,NikonD300,1,#030303,#020202,,-0.274,0.0,-0.0,0.274,,,,,The selection contains a clipped color channel.
+chart,NikonD300,2,#070709,#070707,#08080A,-0.04,-0.278,0.757,0.807,0.274,-0.0,0.0,0.274,Estimated appearance under the reference lighting.
+chart,NikonD300,3,#0F1014,#101011,#101116,-0.013,-0.288,1.856,1.878,0.419,0.26,-0.759,0.905,Estimated appearance under the reference lighting.
+chart,NikonD300,4,#1E222F,#202124,#222631,-0.635,-1.717,7.005,7.24,1.829,-0.703,1.403,2.41,Estimated appearance under the reference lighting.
+chart,NikonD70,1,#040404,#040404,#040506,0,0,0,0,0.236,-0.122,-0.471,0.54,Estimated appearance under the reference lighting.
+chart,NikonD70,2,#070809,#070707,#07090B,-0.236,0.122,0.471,0.54,0.236,-0.119,-0.48,0.548,Estimated appearance under the reference lighting.
+chart,NikonD70,3,#0D1115,#0D0D0D,#0E1217,-1.248,0.494,2.841,3.142,0.427,0.221,-0.803,0.936,Estimated appearance under the reference lighting.
+chart,NikonD70,4,#1B2432,#1D2022,#1D252C,-1.95,-1.342,8.613,8.933,0.237,-1.956,4.657,5.057,Estimated appearance under the reference lighting.
+chart,OlympusE10,1,#070914,#080910,#090A13,-0.06,-0.57,2.354,2.422,0.281,-0.099,1.073,1.114,Estimated appearance under the reference lighting.
+chart,OlympusE10,2,#0C101C,#0D1017,#0D121F,-0.132,-1.095,3.71,3.87,0.763,0.113,-1.173,1.404,Estimated appearance under the reference lighting.
+chart,OlympusE10,3,#171D2F,#191E26,#181F30,0.064,-3.118,6.687,7.379,0.838,-0.795,0.589,1.297,Estimated appearance under the reference lighting.
+chart,OlympusE10,4,#2A354F,#2B323E,#2D374F,-1.706,-3.039,8.83,9.493,0.873,-0.425,1.375,1.683,Estimated appearance under the reference lighting.
+chart,OlympusE500,1,#04070B,#040607,#04070A,-0.276,-0.159,1.237,1.277,-0.02,-0.143,0.388,0.414,Estimated appearance under the reference lighting.
+chart,OlympusE500,2,#070E17,#0A0D10,#090F16,-0.283,-0.283,4.153,4.172,0.33,-0.235,1.227,1.293,Estimated appearance under the reference lighting.
+chart,OlympusE500,3,#101E2D,#141C23,#12202D,-0.984,-1.046,6.237,6.4,0.865,-0.873,1.352,1.827,Estimated appearance under the reference lighting.
+chart,OlympusE500,4,#213751,#28343E,#25394E,-1.441,-2.262,10.578,10.913,0.758,-1.337,3.189,3.54,Estimated appearance under the reference lighting.
+chart,PanasonicDMCLX3,1,#040505,#040402,,-0.255,-0.017,0.849,0.887,,,,,The selection contains a clipped color channel.
+chart,PanasonicDMCLX3,2,#0A0B0F,#0A0A0A,#0A0C0E,-0.315,-0.387,1.878,1.943,0.188,-0.612,0.792,1.018,Estimated appearance under the reference lighting.
+chart,PanasonicDMCLX3,3,#12171D,#151515,#15181D,-0.724,0.467,4.979,5.053,0.643,0.502,0.996,1.288,Estimated appearance under the reference lighting.
+chart,PanasonicDMCLX3,4,#252D38,#2B2B2B,#2B3038,-0.635,0.284,8.162,8.191,1.524,0.25,2.354,2.815,Estimated appearance under the reference lighting.
+chart,PentaxK10D,1,#020204,#020204,,0,0,0,0,,,,,The selection contains a clipped color channel.
+chart,PentaxK10D,2,#04040B,#040409,#04040D,-0.04,-0.282,0.767,0.818,0.044,0.311,-0.846,0.902,Estimated appearance under the reference lighting.
+chart,PentaxK10D,3,#070A1D,#090C17,#080C1E,0.288,-2.027,5.167,5.558,0.518,-0.266,-0.005,0.582,Estimated appearance under the reference lighting.
+chart,PentaxK10D,4,#0F1837,#141B2E,#121B39,0.785,-4.67,7.806,9.13,1.371,-0.786,0.773,1.759,Estimated appearance under the reference lighting.
+chart,SonyDSC-F828,1,#08080B,#070708,#07090C,-0.314,-0.282,0.767,0.875,0.159,-0.511,-0.217,0.578,Estimated appearance under the reference lighting.
+chart,SonyDSC-F828,2,#0D1017,#0E0E12,#0D1018,-0.604,0.204,2.507,2.587,0.037,0.259,-0.706,0.753,Estimated appearance under the reference lighting.
+chart,SonyDSC-F828,3,#18202E,#1A1B22,#1A202C,-2.174,0.532,5.489,5.928,0.066,0.033,1.562,1.564,Estimated appearance under the reference lighting.
+chart,SonyDSC-F828,4,#2F384A,#32333B,#313949,-1.991,0.208,7.097,7.374,0.441,-0.274,1.355,1.451,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A100,1,#010506,#030504,#030506,0.077,0.245,0.941,0.976,0.117,0.523,0.184,0.567,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A100,2,#040910,#06090B,#05090F,-0.003,-0.318,2.472,2.493,0.032,0.076,0.597,0.602,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A100,3,#0A1223,#0E131A,#0C1424,0.137,-2.411,7.171,7.567,0.789,-0.314,0.468,0.97,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A100,4,#152542,#1E2635,#1A2843,0.236,-2.984,9.519,9.979,1.396,-0.543,1.536,2.145,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A300,1,#010304,#020404,,0.254,-0.139,0.378,0.477,,,,,The selection contains a clipped color channel.
+chart,SonyDSLR-A300,2,#030508,#060809,#040608,0.773,-0.348,0.946,1.27,0.254,-0.139,0.378,0.477,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A300,3,#080C13,#0B0E11,#090E15,0.579,-0.568,2.084,2.236,0.584,-0.23,-0.464,0.781,Estimated appearance under the reference lighting.
+chart,SonyDSLR-A300,4,#121A2B,#171A21,#151B2A,-0.09,-1.681,7.325,7.516,0.545,-0.129,1.605,1.699,Estimated appearance under the reference lighting.
