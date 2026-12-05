@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { sampleRegion, screenToImage } from "../lib/sampling";
 import type { Rect, Sample } from "../lib/sampling";
+import { PairInput } from "./PairInput";
+import { preparePair, type PhotoPair } from "../lib/pairedColor";
 import "./image-workspace.css";
 
 export interface LoadedImage {
@@ -9,6 +11,8 @@ export interface LoadedImage {
   width: number;
   height: number;
   name: string;
+  pair?: PhotoPair;
+  referenceData?: ImageData;
   src: string;
   synthetic: boolean;
   originalWidth: number;
@@ -281,15 +285,18 @@ export function ImageWorkspace({ kind, reference = false, onImage, onSelection }
       synthetic: boolean;
       originalWidth: number;
       originalHeight: number;
+      referenceCanvas?: HTMLCanvasElement;
     },
   ) {
     if (currentUrl.current) URL.revokeObjectURL(currentUrl.current);
     currentUrl.current = src;
     drag.current = null;
+    const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+    const base = provenance?.referenceCanvas;
+    const referenceData = base?.getContext("2d")?.getImageData(0, 0, base.width, base.height);
     const image = {
-      data: canvas
-        .getContext("2d")!
-        .getImageData(0, 0, canvas.width, canvas.height),
+      data, referenceData,
+      pair: referenceData ? preparePair(data, referenceData) : undefined,
       width: canvas.width,
       height: canvas.height,
       name,
@@ -816,6 +823,16 @@ export function ImageWorkspace({ kind, reference = false, onImage, onSelection }
           </div>
           {notice && <p className="iw-notice">{notice}</p>}
         </>
+      )}
+      {kind === "color" && !reference && !busy && (
+        <PairInput key={loaded?.src} onPair={(base, lit, name) => {
+          loadToken.current++;
+          setBusy(false);
+          install(lit.canvas, name, "", undefined, {
+            synthetic: false, originalWidth: lit.width, originalHeight: lit.height, referenceCanvas: base.canvas,
+          });
+          setNotice("Showing the light-on frame. Select the whole keycap or color patch; the surrounding scene supplies the correction.");
+        }} />
       )}
       <div className="iw-demo-row">
         <span>
