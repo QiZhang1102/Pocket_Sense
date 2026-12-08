@@ -1,0 +1,16 @@
+PRODUCT_NAME = PocketSenseCapture
+PRODUCT_BUNDLE_IDENTIFIER = org.pocketsense.sample.capture
+MARKETING_VERSION = 0.3
+CURRENT_PROJECT_VERSION = 4
+CODE_SIGN_STYLE = Automatic
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1
+SUPPORTS_MACCATALYST = NO
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = PocketSense
+INFOPLIST_KEY_NSCameraUsageDescription = 使用后置相机和补光灯拍摄物体，在手机上计算所选位置的颜色。
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon

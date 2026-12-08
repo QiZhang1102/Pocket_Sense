@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6ef">
+<title>PocketSense · 物体取色</title>
+<style>
+:root {
+  font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color: #182e27;
+  background: #f5f6ef;
+  color-scheme: light;
+  --line: #d6ddd1;
+  --muted: #53675c;
+  --green: #1f5d47;
+  --paper: #fffef9;
+  --mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,input {
+  font: inherit;
+}
+
+button,label {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+button:focus-visible,canvas:focus-visible,summary:focus-visible,input:focus-visible+span {
+  outline: 3px solid #168a80;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 28px 40px;
+}
+
+.bar,.brand,.nav,.toolbar,.pair,.prefs,.preset,.actions,.result-line,.current-row,.record {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 21px 0;
+}
+
+.brand {
+  gap: 9px;
+  font-size: 24px;
+  font-weight: 720;
+  letter-spacing: -1.5px;
+}
+
+.mark {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  transform: rotate(-5deg);
+}
+
+.mark i:first-child {
+  background: #226d58;
+  border-radius: 100% 1px 1px 1px;
+}
+
+.mark i:nth-child(2) {
+  background: #aac4ab;
+  border-radius: 1px 100% 1px 1px;
+}
+
+.mark i:nth-child(3) {
+  background: #d6ad72;
+  border-radius: 1px 1px 1px 100%;
+}
+
+.mark i:last-child {
+  background: #446352;
+  border-radius: 1px 1px 100% 1px;
+}
+
+.badge {
+  background: #e8eddc;
+  border: 1px solid #cad6c2;
+  color: #3c5946;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(36px,5.2vw,55px);
+  line-height: 1.14;
+  letter-spacing: -.065em;
+}
+
+.intro {
+  margin: 32px 0 16px;
+}
+
+.intro p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.nav {
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.nav button {
+  border: 0;
+  background: transparent;
+  padding: 10px 2px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  font-weight: 650;
+}
+
+.nav button[aria-pressed=true] {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.count {
+  font: 12px var(--mono);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(290px,.82fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.camera {
+  background: #26392f;
+  color: #f6f7ed;
+  border-color: #26392f;
+  padding: 15px;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.badge-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bfd597;
+  margin-right: 7px;
+}
+
+.exposure {
+  font: 12px var(--mono);
+  color: #cfdbc9;
+}
+
+.image-wrap {
+  position: relative;
+  line-height: 0;
+}
+
+.image-wrap canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  cursor: crosshair;
+  border-radius: 9px;
+  touch-action: manipulation;
+  background: #62675c;
+}
+
+.target {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  width: 5%;
+  aspect-ratio: 1;
+  border: 2px solid white;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #142319,0 1px 8px #0008;
+}
+
+.instruction {
+  font-size: 12px;
+  color: #e1e7da;
+  margin: 10px 0;
+}
+
+.preset {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.preset button,.pill {
+  border: 1px solid #667867;
+  background: transparent;
+  color: #edf2e6;
+  border-radius: 8px;
+  padding: 6px 9px;
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.preset button[aria-pressed=true] {
+  background: #e0ebd9;
+  border-color: #e0ebd9;
+  color: #233e31;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: 0;
+  background: var(--swatch);
+  border: 1px solid #fff8;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend,.label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.prefs {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 7px 0 15px;
+  align-items: stretch;
+}
+
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.choice input:checked+span {
+  background: #e9f0e2;
+  border-color: #90a98e;
+  color: #244c37;
+  font-weight: 650;
+}
+
+.result-line {
+  gap: 14px;
+  padding: 7px 0 14px;
+}
+
+.swatch {
+  width: 66px;
+  height: 66px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  background: #824d32;
+  box-shadow: 0 0 0 1px #0002 inset;
+}
+
+.hex {
+  display: block;
+  font: 650 clamp(26px,4vw,37px)/1.12 var(--mono);
+  letter-spacing: -.055em;
+}
+
+.rgb {
+  display: block;
+  font: 14px/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.desc,.notice,details p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.desc {
+  margin-bottom: 12px;
+}
+
+.actions {
+  gap: 7px;
+}
+
+.actions button,.record button {
+  border-radius: 9px;
+  min-height: 41px;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 6px 12px;
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.actions button:first-child {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.compare {
+  margin-top: 15px;
+}
+
+.compare h2,.records h2 {
+  font-size: 21px;
+  letter-spacing: -.045em;
+  line-height: 1.3;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+
+.compare table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.compare th {
+  font-weight: 600;
+}
+
+.compare th,.compare td {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare td {
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mini {
+  display: inline-block;
+  vertical-align: -2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #0002 inset;
+  margin-right: 4px;
+}
+
+details {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details p {
+  margin-top: 5px;
+}
+
+.records {
+  max-width: 720px;
+}
+
+.record {
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.current-row {
+  gap: 9px;
+}
+
+.record .swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.record strong,.record time {
+  display: block;
+}
+
+.record strong {
+  font-size: 14px;
+}
+
+.record time {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.notice {
+  min-height: 20px;
+  margin: 10px 0;
+}
+
+.empty {
+  margin-top: 15px;
+}
+
+.small-note {
+  font-size: 12px;
+}
+
+@media (max-width:760px) {
+  .wrap {
+    max-width: 580px;
+    padding: 0 15px 20px;
+  }
+  .bar {
+    padding: 13px 0;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .mark {
+    width: 28px;
+    height: 28px;
+  }
+  .intro {
+    margin: 19px 0 9px;
+  }
+  .intro p {
+    margin-top: 5px;
+    font-size: 14px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .nav {
+    margin-bottom: 12px;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .camera {
+    padding: 11px;
+  }
+  .image-wrap {
+    max-width: 430px;
+    margin: auto;
+  }
+  .compare {
+    margin-top: 11px;
+  }
+  .result-line {
+    padding: 4px 0 10px;
+  }
+  .wrap {
+    overflow-wrap: break-word;
+  }
+  .toolbar {
+    margin-bottom: 7px;
+  }
+  .prefs {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width:345px) {
+  .wrap {
+    padding: 0 10px 15px;
+  }
+  .badge {
+    font-size: 10px;
+  }
+  .compare td {
+    font-size: 11px;
+  }
+  .panel {
+    padding: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .preset button {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: 365px) {
+  .preset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PocketSense</div><span class="badge">离线 · 合成样例</span></header>
+<main>
+<div class="intro"><h1>物体取色</h1><p>点一下纸盒表面，查看该处的颜色。切换灯光，比较同一处的取色结果。</p></div>
+<nav class="nav" aria-label="工作区"><button id="tab-sample" aria-controls="sample" aria-pressed="true">取色</button><button id="tab-records" aria-controls="records" aria-pressed="false">本机记录 <span id="count" class="count">0</span></button></nav>
+<section id="sample" class="grid" aria-label="物体取色样例">
+<section class="panel camera" aria-label="模拟照片"><div class="toolbar"><span><i class="badge-dot"></i>纸盒 · 合成照片</span><span id="light-label" class="exposure">日光 / 环境帧</span></div>
+<div class="image-wrap"><canvas id="image" width="256" height="192" tabindex="0" aria-label="点选纸盒取色，键盘方向键可以移动位置"></canvas><span class="target" id="target" aria-hidden="true"></span></div>
+<p class="instruction">点选图中任意位置，也可以选择下方区域。</p>
+<div class="preset" aria-label="选择取色区域">
+<button data-preset="body" aria-pressed="true"><i class="dot" style="--swatch:#895432"></i>纸盒正面</button>
+<button data-preset="seal" aria-pressed="false"><i class="dot" style="--swatch:#45715c"></i>绿色封边</button>
+<button data-preset="side" aria-pressed="false"><i class="dot" style="--swatch:#c2bda9"></i>米色侧边</button>
+<button data-preset="dark" aria-pressed="false"><i class="dot" style="--swatch:#2e2b23"></i>深色条</button>
+</div>
+</section>
+<div>
+<section class="panel" aria-label="颜色结果">
+<fieldset><legend>环境光</legend><div class="prefs"><label class="choice"><input type="radio" name="light" value="day" checked><span>日光</span></label><label class="choice"><input type="radio" name="light" value="warm"><span>暖灯</span></label></div></fieldset>
+<fieldset><legend>取色方式</legend><div class="prefs">
+<label class="choice"><input type="radio" name="method" value="stable" checked><span>三帧补光</span></label>
+<label class="choice"><input type="radio" name="method" value="pair"><span>双拍估色</span></label>
+<label class="choice"><input type="radio" name="method" value="single"><span>单张照片色</span></label>
+</div></fieldset>
+<div class="result-line" aria-live="polite" aria-atomic="true"><span class="swatch" id="swatch" aria-hidden="true"></span><div><output class="hex" id="hex"></output><output class="rgb" id="rgb"></output></div></div>
+<p class="desc" id="method-note"></p><div class="actions"><button id="save">保存颜色</button><button id="copy">复制色值</button></div>
+</section>
+<section class="panel compare"><h2>同一处，换一盏灯</h2><p class="note">日光与暖灯均为模拟。真机的重复性需另行实测。</p>
+<table><thead><tr><th scope="col">取色方式</th><th scope="col">日光</th><th scope="col">暖灯</th></tr></thead><tbody id="comparison"></tbody></table>
+<details><summary>合成数据怎样计算</summary>
+<p>等间隔三帧的环境光依次为设定强度的 99%、100% 和 101%。中间一帧加入固定中性补光，从中减去前后两张关灯帧的均值。双拍模式直接用闪光帧减去环境光帧。</p>
+<p>计算在每个线性 RGB 像素上进行，局部中位数再转换为 sRGB。模型假设机位、曝光和补光强度固定。两套样例的深色条颜色不同，请在同一模式内比较日光和暖灯。</p>
+</details>
+</section></div>
+</section>
+<section id="records" class="panel records" hidden><h2>本机演示记录</h2><p class="note">点选的位置、光照条件和色值可导出为 JSON。</p><p id="empty" class="note empty">还没有记录。点选一个位置后，选择「保存颜色」。</p><div id="rows"></div></section>
+<p class="notice" id="message" role="status" aria-live="polite"></p>
+</main></div>
+<script>
+(() => {
+    'use strict';
+    const get = id => document.getElementById(id);
+    const width = 256, height = 192;
+    const lights = { day: [0.29, 0.49, 0.72], warm: [0.72, 0.42, 0.24] };
+    const lightNames = { day: '日光', warm: '暖灯' };
+    const methodNames = { stable: '三帧补光', pair: '双拍估色', single: '单张照片色' };
+    const presets = { body: [.5, .5], seal: [.48, .21], side: [.82, .48], dark: [.17, .5] };
+    const size = width * height * 3;
+    const key = 'pocketsense.object-color-preview.v2';
+    const canvas = get('image'), context = canvas.getContext('2d');
+    // A single-frame reading uses the same ambient pixels as the chosen sequence.
+    let light = 'day', sequence = 'stable', method = 'stable', point = presets.body.slice(), preset = 'body';
+    let records = [], lastSaved = null;
+    try {
+        const stored = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(stored))
+            records = stored.filter(item => item && ['synthetic-object-color-v2','synthetic-object-color-v3'].includes(item.kind) &&
+                Object.hasOwn(lightNames, item.light) && Object.hasOwn(methodNames, item.method) && /^#[0-9A-F]{6}$/.test(item.hex) &&
+                typeof item.time === 'string' && !Number.isNaN(Date.parse(item.time)) && typeof item.id === 'string');
+    }
+    catch { /* Page still supports in-memory history and manual JSON export. */ }
+    function srgbByte(linear) {
+        const channel = Math.max(0, Math.min(1, linear));
+        return Math.round(255 * (channel <= .0031308 ? 12.92 * channel : 1.055 * Math.pow(channel, 1 / 2.4) - .055));
+    }
+    function hex(rgb) { return '#' + rgb.map(value => value.toString(16).padStart(2, '0')).join('').toUpperCase(); }
+    function inkAt(u, v, stable) {
+        if (u < .12 || u > .88 || v < .13 || v > .87)
+            return [.26, .29, .27];
+        if (u < .22)
+            return stable ? [.02843, .02315, .015996] : [.032, .042, .037];
+        if (u > .76)
+            return [.53, .51, .44];
+        if (v < .29)
+            return [.048, .19, .15];
+        if (v > .66 && v < .78 && u > .60 && Math.floor(u * 280) % 3 === 0)
+            return [.025, .025, .025];
+        return [.21, .075, .033];
+    }
+    function makeFrames(gains, stable) {
+        const ambient = new Float32Array(size), lit = new Float32Array(size);
+        const after = stable ? new Float32Array(size) : null;
+        const image = context.createImageData(width, height);
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                const i = y * width + x, ink = inkAt(x / width, y / height, stable);
+                for (let c = 0; c < 3; c++) {
+                    const channel = 3 * i + c;
+                    const a = ink[c] * gains[c];
+                    ambient[channel] = stable ? a * .99 : a;
+                    lit[channel] = a + ink[c];
+                    if (stable) after[channel] = a * 1.01;
+                    image.data[4 * i + c] = srgbByte(ambient[channel]);
+                }
+                image.data[4 * i + 3] = 255;
+            }
+        }
+        return { ambient, lit, after, image };
+    }
+    const frames = {
+        stable: { day: makeFrames(lights.day, true), warm: makeFrames(lights.warm, true) },
+        pair: { day: makeFrames(lights.day, false), warm: makeFrames(lights.warm, false) }
+    };
+    function read(whichLight, whichMethod) {
+        const data = frames[sequence][whichLight], channels = [[], [], []];
+        const cx = Math.round(point[0] * (width - 1)), cy = Math.round(point[1] * (height - 1));
+        for (let y = Math.max(0, cy - 2); y <= Math.min(height - 1, cy + 2); y++) {
+            for (let x = Math.max(0, cx - 2); x <= Math.min(width - 1, cx + 2); x++) {
+                const start = 3 * (y * width + x);
+                for (let c = 0; c < 3; c++) {
+                    const i = start + c;
+                    if (whichMethod === 'single') {
+                        channels[c].push(data.ambient[i]);
+                    } else {
+                        const baseline = data.after ? (data.ambient[i] + data.after[i]) / 2 : data.ambient[i];
+                        channels[c].push(data.lit[i] - baseline);
+                    }
+                }
+            }
+        }
+        return channels.map(values => {
+            values.sort((a, b) => a - b);
+            const middle = Math.floor(values.length / 2);
+            return srgbByte(values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2);
+        });
+    }
+    function valueCell(rgb) {
+        const td = document.createElement('td'), chip = document.createElement('span');
+        chip.className = 'mini';
+        chip.style.backgroundColor = hex(rgb);
+        td.append(chip, document.createTextNode(hex(rgb)));
+        return td;
+    }
+    function redraw() {
+        context.putImageData(frames[sequence][light].image, 0, 0);
+        get('target').style.left = (point[0] * 100) + '%';
+        get('target').style.top = (point[1] * 100) + '%';
+        get('light-label').textContent = lightNames[light] + ' / 环境帧';
+        const rgb = read(light, method), code = hex(rgb);
+        get('hex').textContent = code;
+        get('rgb').textContent = 'RGB  ' + rgb.join(', ');
+        get('swatch').style.backgroundColor = code;
+        const descriptions = {
+            stable: '关灯 → 固定补光 → 关灯。补光帧减去两张关灯帧的均值。',
+            pair: '同一位置的闪光帧减去环境光帧。',
+            single: '来自当前' + methodNames[sequence] + '样例的环境光照片。'
+        };
+        get('method-note').textContent = descriptions[method];
+        get('comparison').replaceChildren(...['single', sequence].map(name => {
+            const row = document.createElement('tr'), label = document.createElement('th');
+            label.scope = 'row';
+            label.textContent = methodNames[name];
+            row.append(label, valueCell(read('day', name)), valueCell(read('warm', name)));
+            return row;
+        }));
+        document.querySelectorAll('[data-preset]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.preset === preset)));
+        get('save').disabled = false;
+        get('save').textContent = '保存颜色';
+        lastSaved = null;
+    }
+    function choose(u, v, name) {
+        point = [Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))];
+        preset = name;
+        redraw();
+        get('message').textContent = '';
+    }
+    canvas.addEventListener('click', event => {
+        const box = canvas.getBoundingClientRect();
+        choose((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, null);
+    });
+    canvas.addEventListener('keydown', event => {
+        const dir = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[event.key];
+        if (!dir)
+            return;
+        event.preventDefault();
+        choose(point[0] + dir[0], point[1] + dir[1], null);
+    });
+    document.querySelectorAll('[data-preset]').forEach(button => button.onclick = () => {
+        const name = button.dataset.preset;
+        choose(...presets[name], name);
+    });
+    document.querySelectorAll('[name=light],[name=method]').forEach(input => input.onchange = () => {
+        if (input.name === 'light')
+            light = input.value;
+        else {
+            method = input.value;
+            if (method !== 'single') sequence = method;
+        }
+        redraw();
+        get('message').textContent = '';
+    });
+    get('copy').onclick = async () => {
+        const text = get('hex').textContent + '   ' + get('rgb').textContent;
+        try {
+            await navigator.clipboard.writeText(text);
+            get('message').textContent = '色值已复制。';
+        }
+        catch {
+            get('message').textContent = '可选中并复制色值　' + text;
+        }
+    };
+    function exportRecord(record) {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'pocketsense-sample-' + record.id + '.json';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    function showHistory() {
+        get('count').textContent = String(records.length);
+        get('empty').hidden = records.length > 0;
+        get('rows').replaceChildren(...records.map(item => {
+            const row = document.createElement('div'), group = document.createElement('div'), chip = document.createElement('span');
+            const text = document.createElement('div'), title = document.createElement('strong'), time = document.createElement('time'), button = document.createElement('button');
+            row.className = 'record';
+            group.className = 'current-row';
+            chip.className = 'swatch';
+            chip.style.backgroundColor = item.hex;
+            title.textContent = item.hex + ' · ' + lightNames[item.light] + ' · ' + methodNames[item.method];
+            time.textContent = new Date(item.time).toLocaleString('zh-CN', { hour12: false });
+            time.dateTime = item.time;
+            button.textContent = '导出 JSON';
+            button.onclick = () => exportRecord(item);
+            text.append(title, time);
+            group.append(chip, text);
+            row.append(group, button);
+            return row;
+        }));
+    }
+    get('save').onclick = () => {
+        if (lastSaved !== null)
+            return;
+        const rgb = read(light, method), now = new Date(), id = globalThis.crypto?.randomUUID?.() || String(now.getTime());
+        const item = {
+            kind: sequence === 'stable' ? 'synthetic-object-color-v3' : 'synthetic-object-color-v2',
+            id, time: now.toISOString(), light, method, sequence, point: [...point], hex: hex(rgb), rgb,
+            cameraUsed: false,
+            captureOrder: sequence === 'stable' ? ['ambient', 'torch', 'ambient_after'] : ['flash', 'ambient']
+        };
+        records.unshift(item);
+        lastSaved = id;
+        try {
+            localStorage.setItem(key, JSON.stringify(records));
+            get('message').textContent = '已保存到本机演示记录。';
+        }
+        catch {
+            get('message').textContent = '记录保存在当前页面。关闭前可在「本机记录」中导出。';
+        }
+        get('save').disabled = true;
+        get('save').textContent = '已保存';
+        showHistory();
+    };
+    function switchTab(name) {
+        get('sample').hidden = name !== 'sample';
+        get('records').hidden = name !== 'records';
+        for (const id of ['sample', 'records'])
+            get('tab-' + id).setAttribute('aria-pressed', String(id === name));
+        get('message').textContent = '';
+    }
+    get('tab-sample').onclick = () => switchTab('sample');
+    get('tab-records').onclick = () => switchTab('records');
+    redraw();
+    showHistory();
+})();
+</script>
+</body>
+</html>

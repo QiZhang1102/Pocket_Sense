@@ -10,6 +10,10 @@ PocketSense is a browser-local color analysis app with two workspaces: **Color S
 
 **[Deployment and sharing](docs/DEPLOYMENT.md)** · **[Feedback service and owner setup](docs/FEEDBACK_DEPLOYMENT.md)** · **[Product research and roadmap](docs/POCKETSENSE_FUTURE_ROADMAP.md)**
 
+## iPhone capture sample
+
+[PocketSense Capture 0.3 for iPhone](ios/PocketSenseCapture/README.md) estimates a selected surface color from three RAW exposures with the rear LED off, on, and off. Open the included Xcode project to test repeatability on your phone.
+
 ## Explore and give feedback
 
 Open **Discover** to move between available instruments and exploratory research concepts by touch, keyboard or the previous/next controls. Both instruments remain directly accessible in the navigation. **Feedback** accepts a suggestion or report, with optional contact email and rating. An offline draft stays on the device until its author returns and submits it.
